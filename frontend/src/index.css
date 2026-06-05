@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-sky-500 selection:text-white;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.07) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(192, 132, 252, 0.07) 0px, transparent 50%);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-600 transition-colors;
+  }
+}
+
+@layer components {
+  /* Premium Glass Card */
+  .glass-card {
+    @apply bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-2xl shadow-xl transition-all duration-300;
+  }
+  
+  .glass-card-hover {
+    @apply hover:border-slate-700 hover:shadow-2xl hover:shadow-sky-500/10 hover:-translate-y-1;
+  }
+
+  /* Modern Glass Input fields */
+  .glass-input {
+    @apply bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-500 outline-none transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:bg-slate-900;
+  }
+
+  /* Neon Button styles */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-medium px-6 py-2.5 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-sky-500/30 hover:brightness-110 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-800/80 border border-slate-700 text-slate-200 font-medium px-6 py-2.5 rounded-xl transition-all duration-300 hover:bg-slate-700 hover:text-white active:scale-95;
+  }
+
+  .btn-neon-green {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-medium px-6 py-2.5 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/30 hover:brightness-110 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-rose-500 to-pink-500 text-white font-medium px-6 py-2.5 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-rose-500/30 hover:brightness-110 active:scale-95;
+  }
+
+  /* Dashboard Stat Badges */
+  .stat-card-gradient-blue {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    @apply border border-sky-500/20;
+  }
+
+  .stat-card-gradient-green {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+    @apply border border-emerald-500/20;
+  }
+
+  .stat-card-gradient-purple {
+    background: linear-gradient(135deg, rgba(192, 132, 252, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+    @apply border border-purple-500/20;
+  }
+
+  .stat-card-gradient-rose {
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.1) 0%, rgba(225, 29, 72, 0.05) 100%);
+    @apply border border-rose-500/20;
+  }
+}
+
+/* Page transitions */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Leaflet Polyline Tooltip */
+.custom-polyline-tooltip {
+  background-color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  color: #10b981 !important;
+  font-weight: bold !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
